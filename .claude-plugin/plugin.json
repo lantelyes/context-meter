@@ -1,0 +1,9 @@
+{
+  "name": "context-meter",
+  "version": "0.5.0",
+  "description": "Two quiet rows under the prompt showing what is filling the context window: a bar split by category, a compact legend and the share used.",
+  "author": { "name": "lantelyes" },
+  "license": "MIT",
+  "repository": "https://github.com/lantelyes/context-meter",
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "context-meter",
+  "description": "The context-meter mod for Claude Code: two rows under the prompt showing what is filling the context window.",
+  "owner": { "name": "lantelyes" },
+  "plugins": [{ "name": "context-meter", "source": "./" }]
+}
