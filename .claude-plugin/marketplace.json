@@ -1,6 +1,6 @@
 {
   "name": "context-meter",
-  "description": "The context-meter mod for Claude Code: two rows under the prompt showing what is filling the context window.",
+  "description": "The context-meter mod for Claude Code: three rows in the status line showing the model, effort, worktree and branch, and what is filling the context window.",
   "owner": { "name": "lantelyes" },
   "plugins": [{ "name": "context-meter", "source": "./" }]
 }

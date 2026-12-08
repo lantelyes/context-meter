@@ -1,7 +1,7 @@
 {
   "name": "context-meter",
-  "version": "0.5.0",
-  "description": "Two quiet rows under the prompt showing what is filling the context window: a bar split by category, a compact legend and the share used.",
+  "version": "0.6.0",
+  "description": "Three quiet rows in the status line: the model and its effort, the repository, worktree and branch, and what is filling the context window before auto-compaction.",
   "author": { "name": "lantelyes" },
   "license": "MIT",
   "repository": "https://github.com/lantelyes/context-meter",
