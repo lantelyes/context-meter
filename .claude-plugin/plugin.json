@@ -1,6 +1,6 @@
 {
   "name": "context-meter",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Three quiet rows in the status line: the model and its effort, the repository, worktree and branch, and what is filling the context window before auto-compaction.",
   "author": { "name": "lantelyes" },
   "license": "MIT",

@@ -1,4 +1,4 @@
-import type { SessionMessage, SessionUsage, TurnStepResult } from 'claude-code'
+import type { SessionUsage, TurnStepResult } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 
 import {
@@ -76,9 +76,6 @@ const snap = (used: number | undefined, messages: number) =>
   toSnapshot(usage(used, messages).context)
 
 const textOf = (runs: readonly Run[]): string => runs.map(run => run.text).join('')
-
-/** What a compaction runs over and leaves: at least one message. */
-const SUMMARY: SessionMessage[] = [{ role: 'user', text: 'summary', toolUses: [] }]
 
 /** A worktree of the repository `shop`, as `vcs.detect` answers it. */
 const WORKTREE = {
@@ -414,9 +411,6 @@ test('the rows follow the window between turns and within one', async ($, on) =>
   on('ui.status', () => ({ value: undefined }))
   on('tool.call', () => ({ result: {} }))
   on('command.run', () => ({}))
-  on('session.compact', (_, e) =>
-    e.instructions === 'veto' ? { skip: 'vetoed' } : { messages: e.messages },
-  )
   on('ui.render', ($, e) => {
     const { Text } = $.ui.resolve(e)
 
@@ -458,19 +452,6 @@ test('the rows follow the window between turns and within one', async ($, on) =>
   })
   await clock.advance(200)
   expect(await percent()).toBe('≈ 10%')
-
-  // The threshold's compaction runs no command.
-  now = usage(undefined, 30_000)
-  await $.session.compact({ trigger: 'auto', messages: SUMMARY })
-  await clock.advance(200)
-  expect(await percent()).toBe('≈ 12%')
-
-  // One a hook vetoed, or computed ahead of time, changes nothing.
-  now = usage(640_000, 552_000)
-  await $.session.compact({ trigger: 'manual', instructions: 'veto', messages: SUMMARY })
-  await $.session.compact({ trigger: 'precompute', messages: SUMMARY })
-  await clock.advance(200)
-  expect(await percent()).toBe('≈ 12%')
 })
 
 test('a change no event announces shows at the next poll, and a quiet poll writes nothing', async ($, on) => {

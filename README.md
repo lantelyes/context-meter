@@ -47,7 +47,7 @@ There is nothing to configure.
 
 ## What it does on your machine
 
-- Reads the session's context usage from Claude Code: token counts per category, the window size and the auto-compact threshold. It reads this when a session starts, after each turn, shortly after a tool call, a slash command or a compaction, and every 5 seconds in an interactive terminal session.
+- Reads the session's context usage from Claude Code: token counts per category, the window size and the auto-compact threshold. It reads this when a session starts, after each turn, shortly after a tool call or a slash command, and every 5 seconds in an interactive terminal session.
 - Asks Claude Code for the session's model, when the session began, and the repository, worktree and branch of the working directory (Claude Code finds these with your version control system, for Git by running `git`). It asks when a session starts, shortly after a slash command, and every 5 seconds in an interactive terminal session.
 - Reads the effort level of each request the main conversation sends to the model, and nothing else of the request.
 - Keeps four small values in the session's own state: the last reading, which colour each category was given, the model and working copy, and the effort level. They are gone when the session ends. Nothing is kept across sessions.

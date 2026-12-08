@@ -30,7 +30,8 @@ const effort = atom({ plugin: 'context-meter', key: 'effort' } as const, null, {
 })
 
 // How often the window is read with no event to prompt it: what raises none
-// (a rewind, a branch switched in a shell) still shows within this long.
+// (a rewind, a compaction no command ran, a branch switched in a shell) still
+// shows within this long.
 const POLL_MS = 5_000
 
 // `summary` estimates the split locally and sends no request. A reading equal
@@ -155,7 +156,8 @@ export const register: Register = on => {
   })
 
   // The engine pushes this after each main-thread turn, and at no other time:
-  // the hooks below cover what changes the window between those pushes.
+  // the hooks below and the poll above cover what changes the window between
+  // those pushes.
   on('session.measure', async ($, e, next) => {
     await refresh($)
 
@@ -191,18 +193,6 @@ export const register: Register = on => {
     const result = await next(e)
 
     refreshSoon($, { identity: true })
-    return result
-  }).catch(($, e, next) => next(e))
-
-  // A compaction by any road (the threshold's and a plugin's run no command).
-  on('session.compact', async ($, e, next) => {
-    const result = await next(e)
-    const isInstalled =
-      e.agentId === undefined && e.trigger !== 'precompute' && result.skip === undefined
-
-    if (isInstalled) {
-      refreshSoon($)
-    }
     return result
   }).catch(($, e, next) => next(e))
 
